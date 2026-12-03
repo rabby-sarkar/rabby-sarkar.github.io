@@ -338,12 +338,34 @@ dialog.lb::backdrop { background: rgba(6, 14, 22, 0.88); }
 dialog.lb img { display: block; max-width: 100%; max-height: 82vh; background: #fff; margin: 0 auto; }
 dialog.lb .cap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 10px; color: #e2e9ef; font-size: 0.9rem; }
 dialog.lb button { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; background: transparent; color: #e2e9ef; border: 1px solid #e2e9ef; padding: 6px 12px; cursor: pointer; }
+
+/* Video CV: a 40-second intro placed straight after the hero so a visitor meets the person first */
+.vcv { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.vcv .player { position: relative; border: 1px solid var(--line); background: #0e1a26; box-shadow: 0 24px 48px -28px rgba(19,38,58,.55); }
+.vcv .player::before { content: ""; position: absolute; inset: -8px auto auto -8px; width: 40px; height: 40px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); pointer-events: none; }
+.vcv .player::after { content: ""; position: absolute; inset: auto -8px -8px auto; width: 40px; height: 40px; border-bottom: 3px solid var(--gold); border-right: 3px solid var(--gold); pointer-events: none; }
+.vcv video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0e1a26; }
+.vcv .play { position: absolute; inset: 0; display: grid; justify-items: center; align-content: end; padding-bottom: 15%; background: linear-gradient(180deg, transparent 40%, rgba(14,26,38,.55)); border: 0; cursor: pointer; color: #fff; }
+.vcv .play span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; background: var(--gold); color: #13263a; font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; box-shadow: 0 10px 24px -10px rgba(0,0,0,.6); transition: transform .2s; }
+.vcv .play:hover span { transform: scale(1.05); }
+.vcv .play svg { width: 18px; height: 18px; }
+.vcv .play.gone { display: none; }
+.vcv .side { display: grid; gap: 16px; }
+.vcv .side h3 { font-family: var(--display); font-size: var(--step-2); line-height: 1.25; }
+.vcv .side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.vcv .side li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: baseline; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.vcv .side li b { font-family: var(--mono); font-weight: 500; font-size: 0.78rem; color: var(--accent); }
+.vcv .side .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 900px) { .vcv { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 560px) { .vcv .play { padding-bottom: 11%; } .vcv .play span { padding: 8px 14px; font-size: 0.68rem; gap: 8px; } .vcv .play svg { width: 13px; height: 13px; } }
+.hero .btn.watch svg { width: 14px; height: 14px; }
 </style>
 
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top"><i aria-hidden="true"></i>Rabby Sarkar</a>
     <nav aria-label="Sections" id="nav">
+      <a href="#intro">Video CV</a>
       <a href="#contact">Contact</a>
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
@@ -372,8 +394,11 @@ dialog.lb button { font-family: var(--mono); font-size: 0.75rem; text-transform:
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11"/></svg>
             Download CV
           </a>
+          <a class="btn watch" href="#intro" data-autoplay>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+            Watch my 40-second intro
+          </a>
           <a class="btn" href="#contact">Contact me</a>
-          <a class="btn" href="#design">View projects</a>
         </div>
         <div class="facts">
           <div><span class="label">Ship design</span><strong>130 TEU vessel</strong></div>
@@ -386,6 +411,43 @@ dialog.lb button { font-family: var(--mono); font-size: 0.75rem; text-transform:
         <img src="img/portrait-suit.jpg" alt="Portrait of Rabby Sarkar" width="900" height="1165">
         <figcaption><span class="label">Dhaka, Bangladesh</span><span class="label">RINA Student Member</span></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- ===================== VIDEO CV ===================== -->
+  <section class="block tint" id="intro">
+    <div class="wrap">
+      <div class="head">
+        <div class="ruler"></div>
+        <div class="meta"><span class="label">Video CV · 41 seconds · with subtitles</span><span class="label">Meet me before you read the details</span></div>
+        <h2>Video CV</h2>
+      </div>
+      <div class="vcv">
+        <div class="player">
+          <video id="intro-video" preload="metadata" playsinline poster="img/intro-poster.jpg" width="1280" height="720">
+            <source src="img/intro-video.mp4" type="video/mp4">
+            Your browser cannot play this video. <a href="img/intro-video.mp4">Download the video CV</a>.
+          </video>
+          <button class="play" type="button" id="intro-play" aria-label="Play my video CV">
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Play video CV</span>
+          </button>
+        </div>
+        <div class="side">
+          <h3>Who I am and what I can do for your project, in under a minute.</h3>
+          <ul>
+            <li><b>0:00</b><span>Hello: naval architect and marine engineer, MIST 2026</span></li>
+            <li><b>0:08</b><span>Hull form in Maxsurf and Rhino 3D</span></li>
+            <li><b>0:12</b><span>General arrangement and drawings in AutoCAD</span></li>
+            <li><b>0:20</b><span>Midship section of a 130 TEU container vessel</span></li>
+            <li><b>0:26</b><span>Spar floating wind turbine, ANSYS AQWA</span></li>
+            <li><b>0:36</b><span>Send your particulars or a sketch</span></li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary cv-btn" href="cv/Rabby_Sarkar_CV.pdf" download target="_blank" rel="noopener">Download CV</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -408,9 +470,9 @@ dialog.lb button { font-family: var(--mono); font-size: 0.75rem; text-transform:
         </div>
         <div class="cvbox">
           <div style="display:grid; gap:10px">
-            <span class="label">Curriculum vitae · PDF · 3 pages</span>
+            <span class="label">Europass CV · PDF · 3 pages</span>
             <h3>Download my CV</h3>
-            <p>Education, shipyard training, projects, publication, certifications and referees, updated September 2026.</p>
+            <p>Education, thesis research, shipyard training, projects, publications, skills and referees, updated November 2026.</p>
           </div>
           <div style="display:grid; gap:8px">
             <div class="actions">
@@ -996,6 +1058,17 @@ dialog.lb button { font-family: var(--mono); font-size: 0.75rem; text-transform:
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); if (reduce) draw(3); });
   new MutationObserver(() => { readColors(); if (reduce) draw(3); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if (reduce) draw(3); else requestAnimationFrame(loop);
+})();
+
+/* Video CV: big play button over the poster; hero "Watch" link scrolls down and starts it */
+(() => {
+  const v = document.getElementById('intro-video');
+  const btn = document.getElementById('intro-play');
+  if (!v || !btn) return;
+  const start = () => { btn.classList.add('gone'); v.controls = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  btn.addEventListener('click', start);
+  v.addEventListener('play', () => { btn.classList.add('gone'); v.controls = true; });
+  document.querySelectorAll('[data-autoplay]').forEach(a => a.addEventListener('click', () => setTimeout(start, 600)));
 })();
 </script>
 
