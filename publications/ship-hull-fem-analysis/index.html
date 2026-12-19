@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structural Analysis of Ship Hulls Using Finite Element Methods | Rabby Sarkar</title>
+<meta name="description" content="Review of finite element method (FEM) structural analysis of ship hulls under hydrostatic, hydrodynamic, wind and wave loads, using ANSYS Workbench and APDL. By Rabby Sarkar, IJAS 2024, DOI 10.70844/ijas.2024.1.4.">
+<link rel="canonical" href="https://rabby-sarkar.github.io/publications/ship-hull-fem-analysis/">
+<meta name="author" content="Rabby Sarkar">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Structural Analysis of Ship Hulls Using Finite Element Methods | Rabby Sarkar">
+<meta property="og:description" content="Review of finite element method (FEM) structural analysis of ship hulls under hydrostatic, hydrodynamic, wind and wave loads, using ANSYS Workbench and APDL. By Rabby Sarkar, IJAS 2024, DOI 10.70844/ijas.2024.1.4.">
+<meta property="og:url" content="https://rabby-sarkar.github.io/publications/ship-hull-fem-analysis/">
+<meta property="og:image" content="https://rabby-sarkar.github.io/img/midship.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "headline": "Structural Analysis of Ship Hulls Using Finite Element Methods", "description": "Review of finite element method (FEM) structural analysis of ship hulls under hydrostatic, hydrodynamic, wind and wave loads, using ANSYS Workbench and APDL. By Rabby Sarkar, IJAS 2024, DOI 10.70844/ijas.2024.1.4.", "url": "https://rabby-sarkar.github.io/publications/ship-hull-fem-analysis/", "image": "https://rabby-sarkar.github.io/img/midship.jpg", "author": {"@type": "Person", "name": "Rabby Sarkar", "url": "https://rabby-sarkar.github.io/", "jobTitle": "Naval Architect and Marine Engineer", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Military Institute of Science and Technology (MIST)"}, "sameAs": ["https://www.linkedin.com/in/rabby-sarkar/", "https://scholar.google.com/citations?user=Tz3ScckAAAAJ", "https://orcid.org/0009-0004-8869-0145"]}, "inLanguage": "en", "@type": "ScholarlyArticle", "datePublished": "2024", "sameAs": "https://doi.org/10.70844/ijas.2024.1.4", "about": ["Finite element method", "Ship structures", "Ship hull strength"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rabby Sarkar", "item": "https://rabby-sarkar.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Ship hull FEM analysis", "item": "https://rabby-sarkar.github.io/publications/ship-hull-fem-analysis/"}]}]
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="mark" href="/"><i></i>Rabby Sarkar</a>
+  <nav aria-label="Site"><a href="/#research">Research</a><a href="/#design">Ship design</a><a href="/#publication">Publication</a><a href="/#contact">Contact</a></nav>
+</div></div>
+<div class="wrap">
+  <p class="crumbs"><a href="/">Rabby Sarkar · Naval Architect &amp; Marine Engineer</a> / Ship hull FEM analysis</p>
+  <header class="intro">
+    <span class="label">Publication · Review article · 2024</span>
+    <h1>Structural analysis of ship hulls using finite element methods</h1>
+    <p class="lede">My 2024 review paper on how FEM is used to check the strength of cargo ship hulls under hydrostatic, hydrodynamic, wind and wave loads.</p>
+    <div class="byline"><span class="label">By Rabby Sarkar</span><span class="label">B.Sc. Naval Architecture &amp; Marine Engineering, MIST, Bangladesh</span></div>
+  </header>
+  <main>
+    <section>
+      <h2>Why ship hulls need finite element analysis</h2>
+      <div class="prose">
+        <p>A ship hull carries a wide range of loads at once: hydrostatic pressure, hydrodynamic forces, and the wind and waves of a seaway. Getting its strength right matters for the crew, for the cargo and for the environment, because a structural failure can mean flooding, loss of the ship or a pollution incident.</p>
+        <p>The finite element method (FEM) divides the hull structure into small elements so the stress and deformation under these loads can be calculated in detail. This review looks at how FEM is used to assess the structural integrity of cargo ship hulls.</p>
+      </div>
+    </section>
+    <section>
+      <h2>What the review covers</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Loads on the hull:</strong> hydrostatic, hydrodynamic, wind and wave loading.</li>
+          <li><strong>Local and global analysis:</strong> stress concentrations in details versus the response of the whole hull girder.</li>
+          <li><strong>Accidental loads:</strong> the effect of grounding on the hull structure.</li>
+          <li><strong>Modelling practice:</strong> building hull models in ANSYS Workbench and ANSYS APDL.</li>
+          <li><strong>Design lessons:</strong> where current practice falls short, and what that means for safer, more efficient hull design.</li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure><img src="/img/midship.jpg" alt="Midship section of a cargo vessel with longitudinal framing" width="1156" height="468" loading="lazy"><figcaption><span class="mono">FIG</span>A longitudinally framed midship section, the kind of structure FEM is used to check. From my 130 TEU vessel design.</figcaption></figure>
+        <figure><img src="/img/shell-exp.jpg" alt="Shell expansion drawing of a ship hull showing plates and stiffeners" width="1500" height="467" loading="lazy"><figcaption><span class="mono">FIG</span>Shell expansion with plates and stiffeners.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Citation</h2>
+      <div class="prose">
+        <p class="finding">Sarkar, R. (2024). Structural Analysis of Ship Hulls Using Finite Element Methods. <em>IJAS</em>. <a href="https://doi.org/10.70844/ijas.2024.1.4" target="_blank" rel="noopener">https://doi.org/10.70844/ijas.2024.1.4</a></p>
+        <p>An earlier version was posted as a preprint on Preprints.org: <a href="https://doi.org/10.20944/preprints202410.1479.v1" target="_blank" rel="noopener">doi.org/10.20944/preprints202410.1479.v1</a>.</p>
+        <div class="actions"><a class="btn primary" href="https://doi.org/10.70844/ijas.2024.1.4" target="_blank" rel="noopener">Read the paper</a></div>
+        <div class="tags" style="margin-top:18px"><span class="tag">Finite element method</span><span class="tag">Ship structures</span><span class="tag">Hull strength</span><span class="tag">ANSYS Workbench</span><span class="tag">ANSYS APDL</span><span class="tag">Grounding</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>About the author</h2>
+      <div class="author">
+        <img src="/img/portrait-suit.jpg" alt="Portrait of Rabby Sarkar" width="96" height="96" loading="lazy">
+        <div class="prose">
+          <p><strong>Rabby Sarkar</strong> is a naval architect and marine engineer from Bangladesh, with a B.Sc. in Naval Architecture and Marine Engineering from the Military Institute of Science and Technology (MIST), Dhaka. He works on ship design, finite element structural analysis, offshore hydrodynamics and floating offshore wind, and is a member of the Royal Institution of Naval Architects (RINA).</p>
+          <div class="actions">
+            <a class="btn primary" href="/">View full portfolio</a>
+            <a class="btn" href="/cv/Rabby_Sarkar_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+            <a class="btn" href="https://www.linkedin.com/in/rabby-sarkar/" target="_blank" rel="noopener me">LinkedIn</a>
+            <a class="btn" href="https://scholar.google.com/citations?user=Tz3ScckAAAAJ" target="_blank" rel="noopener me">Google Scholar</a>
+            <a class="btn" href="https://orcid.org/0009-0004-8869-0145" target="_blank" rel="noopener me">ORCID</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>More work</h2>
+      <div class="more"><a href="/research/spar-floating-wind-turbine/"><span class="label">Also by Rabby</span><strong>Spar floating wind turbine, Bay of Bengal</strong></a><a href="/projects/130-teu-container-vessel/"><span class="label">Also by Rabby</span><strong>130 TEU inland container vessel design</strong></a></div>
+    </section>
+  </main>
+  <footer>© 2026 Rabby Sarkar · Naval architect and marine engineer, Bangladesh · <a href="mailto:rabbysarkar.official@gmail.com">rabbysarkar.official@gmail.com</a></footer>
+</div>
+</body>
+</html>
